@@ -1,33 +1,40 @@
 <!DOCTYPE html>
 <head>
+    
     <title>Build My Day | NutriLife</title>
     <link rel="stylesheet" href="style.css">
+
     <style>
-        .builder {
+        .builder
+		{
             max-width: 1100px;
             margin: 0 auto;
             padding: 42px 5% 64px;
         }
 
-        .builder h1 {
+        .builder h1
+		{
             margin: 0 0 12px;
             font: normal 48px Georgia, serif;
         }
 
         .meal-tabs,
-        .plate-actions {
+        .plate-actions 
+		{
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
 
-        .meal-tabs {
+        .meal-tabs
+		{
             margin: 22px 0;
         }
 
         .meal-tabs button,
         .add-button,
-        .portion-button {
+        .portion-button 
+		{
             color: #263b2b;
             background-color: #f8f7f2;
             border: 1px solid #deded4;
@@ -37,76 +44,89 @@
         }
 
         .meal-tabs button,
-        .add-button {
+        .add-button 
+		{
             padding: 8px 14px;
         }
 
-        .meal-tabs button.selected {
+        .meal-tabs button.selected 
+		{
             background-color: #263b2b;
             color: white;
         }
 
-        .builder-layout {
+        .builder-layout
+		{
             display: grid;
             grid-template-columns: 1.15fr 1fr;
             align-items: start;
             gap: 20px;
         }
 
-        .food-options {
+        .food-options
+		{
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
         }
 
         .food-card,
-        .current-plate {
+        .current-plate 
+		{
             background-color: #fffdf8;
             border: 1px solid #deded4;
             border-radius: 20px;
             overflow: hidden;
         }
 
-        .food-picture {
+        .food-picture
+		{
             display: grid;
             place-items: center;
             min-height: 96px;
         }
 
-        .food-icon {
+        .food-icon
+		{
             display: inline-block;
             font-size: 50px;
             line-height: 1;
         }
 
         .food-info,
-        .plate-details {
+        .plate-details
+		{
             padding: 14px;
         }
 
-        .food-info h3 {
+        .food-info h3
+		{
             margin: 0 0 5px;
             font-size: 16px;
         }
 
-        .add-button {
+        .add-button
+		{
             width: 100%;
             margin-top: 10px;
         }
 
         .add-button:hover,
-        .portion-button:hover {
+        .portion-button:hover 
+		{
             background-color: #e4edaa;
         }
 
-        .plate-stage {
+        .plate-stage 
+		{
             display: grid;
             place-items: center;
             padding: 24px;
             background-color: #e4edaa;
         }
 
-        .builder-plate {
+        .builder-plate 
+		{
             position: relative;
             width: 290px;
             max-width: 100%;
@@ -116,7 +136,8 @@
             box-shadow: 0 12px 20px rgba(38, 59, 43, 0.18);
         }
 
-        .builder-plate::before {
+        .builder-plate::before
+		{
             content: "";
             position: absolute;
             inset: 6%;
@@ -124,67 +145,79 @@
             border-radius: 50%;
         }
 
-        .plate-slot {
+        .plate-slot
+		{
             position: absolute;
             transform: translate(-50%, -50%);
             visibility: hidden;
             font-size: clamp(26px, 5vw, 42px);
         }
 
-        .plate-slot.on-plate {
+        .plate-slot.on-plate 
+		{
             visibility: visible;
         }
 
-        .flying-food {
+        .flying-food 
+		{
             position: fixed;
             z-index: 20;
             pointer-events: none;
         }
 
         .plate-heading,
-        .plate-item {
+        .plate-item 
+		{
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
         }
 
-        .plate-heading {
+        .plate-heading 
+		{
             padding-bottom: 12px;
             border-bottom: 1px solid #deded4;
         }
 
         .plate-heading p,
-        .plate-heading h2 {
+        .plate-heading h2 
+		{
             margin: 0;
         }
 
-        .plate-heading .plate-label {
+        .plate-heading .plate-label
+		{
             margin-bottom: 6px;
             font-size: 12px;
             font-weight: bold;
             letter-spacing: 2px;
         }
 
-        .plate-heading h2 {
+        .plate-heading h2
+		{
             font-size: 21px;
         }
 
-        .plate-total {
+        .plate-total
+		{
             white-space: nowrap;
         }
 
-        #total-calories {
+        #total-calories
+		{
             font: 40px Georgia, serif;
         }
 
-        .plate-list {
+        .plate-list
+		{
             list-style: none;
             margin: 0 0 16px;
             padding: 0;
         }
 
-        .plate-item {
+        .plate-item
+		{
             padding: 12px 0;
             border-bottom: 1px solid #deded4;
         }
@@ -195,29 +228,35 @@
             line-height: 1.4;
         }
 
-        .portion-controls {
+        .portion-controls 
+		{
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        .portion-button {
+        .portion-button
+		{
             width: 32px;
             height: 32px;
             padding: 0;
         }
 
-        .plate-actions button {
+        .plate-actions button 
+		{
             cursor: pointer;
         }
 
-        .plate-actions button:disabled {
+        .plate-actions button:disabled 
+		{
             opacity: 0.6;
             cursor: wait;
         }
 
-        @media (max-width: 720px) {
-            .builder-layout {
+        @media (max-width: 720px)
+		{
+            .builder-layout
+			{
                 grid-template-columns: 1fr;
             }
         }
@@ -410,7 +449,7 @@
 
                 copy.remove();
 
-            
+              
                 changePortion(index, 1);
                 saveButton.disabled = flights.size > 0;
             };

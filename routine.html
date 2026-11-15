@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <head>
-   
     <title>My Routine | NutriLife</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .routine {
+        .routine
+		{
             max-width: 1100px;
             margin: 0 auto;
             padding: 42px 5% 64px;
         }
 
-        .routine h1 {
+        .routine h1
+		{
             margin: 0 0 12px;
             font: normal 48px Georgia, serif;
         }
 
-        .routine-layout {
+        .routine-layout
+		{
             display: flex;
             flex-wrap: wrap;
             align-items: flex-start;
@@ -24,47 +26,55 @@
             margin-top: 26px;
         }
 
-        .routine-meals {
+        .routine-meals 
+		{
             flex: 2 1 340px;
             display: grid;
             gap: 14px;
         }
 
         .routine-meal,
-        .routine-total {
+        .routine-total 
+		{
             padding: 20px;
             border-radius: 20px;
         }
 
-        .routine-meal {
+        .routine-meal
+		{
             background-color: #fffdf8;
             border: 1px solid #deded4;
         }
 
-        .routine-meal h2 {
-            margin: 0;
-            font-size: 21px;
-        }
-
-        .meal-heading {
+        .meal-heading 
+		{
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
         }
 
-        .routine-meal ul {
+        .routine-meal h2 
+		{
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .routine-meal ul
+		{
             padding-left: 20px;
             line-height: 1.7;
         }
 
-        .routine-total {
-            flex: 1 1 240px;
+        .routine-total
+		{
+            flex: 1 1 260px;
             background-color: #263b2b;
             color: #fffdf5;
         }
 
-        .routine-total h2 {
+        .routine-total h2
+		{
             margin: 0;
             color: #e4edaa;
             font-size: 13px;
@@ -72,17 +82,107 @@
             text-transform: uppercase;
         }
 
-        .daily-number {
+        .daily-number 
+		{
             margin: 10px 0;
             font: normal 48px Georgia, serif;
         }
 
-        .daily-number small {
+        .daily-number small
+		{
             font: bold 14px Arial, sans-serif;
         }
 
-        .routine-total .banner-button {
-            margin-top: 8px;
+        #target-progress 
+		{
+            width: 100%;
+            accent-color: #e4edaa;
+        }
+
+        .target-form 
+		{
+            margin: 18px 0;
+            padding-top: 16px;
+            border-top: 1px solid #6d7d6d;
+        }
+
+        .target-form label 
+		{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .target-form input 
+		{
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #deded4;
+            border-radius: 10px;
+            background-color: #fffdf8;
+            color: #263b2b;
+            font: inherit;
+        }
+
+        .routine-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .routine-total button
+		{
+            border: 0;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .routine-total .clear-target {
+            background-color: transparent;
+            color: #fffdf5;
+            border: 1px solid #aeb8a7;
+        }
+
+        @media print 
+		{
+            header,
+            .target-form,
+            .routine-actions,
+            #routine-status {
+                display: none;
+            }
+
+            .routine
+			{
+                padding: 0;
+            }
+
+            .routine-layout
+			{
+                display: block;
+            }
+
+            .routine-total 
+			{
+                margin-top: 16px;
+                background-color: white;
+                color: #263b2b;
+                border: 1px solid #deded4;
+            }
+
+            .routine-total h2
+			{
+                color: #263b2b;
+            }
+
+            .routine-meal,
+            .routine-total 
+			{
+                break-inside: avoid;
+            }
         }
     </style>
 </head>
@@ -104,7 +204,7 @@
 
     <main class="routine">
         <h1>My Routine</h1>
-        <p>See your saved meals and how their estimated calories add up.</p>
+        <p>Review your saved meals and see how their estimated calories add up.</p>
         <p id="routine-status" hidden></p>
 
         <div class="routine-layout">
@@ -115,14 +215,37 @@
                 <p class="daily-number">
                     <span id="daily-total">0</span> <small>kcal</small>
                 </p>
-                <p>Estimated total from your saved meals.</p>
-                <a class="banner-button" href="build.html">Back to the plate builder ↗</a>
+
+                <progress id="target-progress"
+                          aria-label="Planned calories compared with daily target"
+                          hidden></progress>
+                <p id="target-comparison">Set a target to compare it with your plan.</p>
+
+                <form class="target-form" id="target-form">
+                    <label for="target-input">Daily calorie target (optional)</label>
+                    <input id="target-input" type="number" min="1" step="1"
+                           placeholder="Enter your target in kcal" required>
+
+                    <div class="routine-actions">
+                        <button class="banner-button" type="submit">Save target</button>
+                        <button class="banner-button clear-target"
+                                id="clear-target" type="button">Clear target</button>
+                    </div>
+
+                    <p id="target-status" role="status"></p>
+                </form>
+
+                <div class="routine-actions">
+                    <a class="banner-button" href="build.html">Back to builder ↗</a>
+                    <button class="banner-button" type="button"
+                            onclick="window.print()">Print routine</button>
+                </div>
             </aside>
         </div>
     </main>
 
     <script>
-        // Keep this list in the same order as the foods in build.html.
+        
         var foods = [
             { name: "Egg", kcal: 72 },
             { name: "Whole wheat toast", kcal: 80 },
@@ -135,6 +258,7 @@
 
         var mealNames = ["Breakfast", "Lunch", "Dinner", "Snack"];
         var savedMeals = {};
+        var dailyTotal = 0;
 
         try {
             savedMeals = JSON.parse(
@@ -147,7 +271,6 @@
         }
 
         var mealContainer = document.getElementById("routine-meals");
-        var dailyTotal = 0;
 
         mealNames.forEach(function (name) {
             var portions = Array.isArray(savedMeals[name]) ? savedMeals[name] : [];
@@ -179,6 +302,79 @@
         });
 
         document.getElementById("daily-total").textContent = dailyTotal;
+
+        var targetKey = "nutrilife-daily-target";
+        var targetForm = document.getElementById("target-form");
+        var targetInput = document.getElementById("target-input");
+        var targetStatus = document.getElementById("target-status");
+        var comparison = document.getElementById("target-comparison");
+        var progress = document.getElementById("target-progress");
+
+        function showTarget(target) {
+            if (target === 0) {
+                targetInput.value = "";
+                progress.hidden = true;
+                comparison.textContent = "Set a target to compare it with your plan.";
+                return;
+            }
+
+            targetInput.value = target;
+            progress.hidden = false;
+            progress.max = target;
+            progress.value = Math.min(dailyTotal, target);
+
+            var difference = dailyTotal - target;
+            var targetText = "Daily target: " + target + " kcal. ";
+
+            if (difference < 0) {
+                comparison.textContent =
+                    targetText + Math.abs(difference) + " kcal below your target.";
+            } else if (difference > 0) {
+                comparison.textContent =
+                    targetText + difference + " kcal above your target.";
+            } else {
+                comparison.textContent = targetText + "Your plan matches your target.";
+            }
+        }
+
+        targetForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var target = Number(targetInput.value);
+
+            if (!Number.isSafeInteger(target) || target < 1) {
+                targetStatus.textContent = "Enter a positive whole number.";
+                return;
+            }
+
+            try {
+                localStorage.setItem(targetKey, target);
+                showTarget(target);
+                targetStatus.textContent = "Target saved in this browser.";
+            } catch (error) {
+                targetStatus.textContent = "This browser could not save your target.";
+            }
+        });
+
+        document.getElementById("clear-target").addEventListener("click", function () {
+            try {
+                localStorage.removeItem(targetKey);
+                showTarget(0);
+                targetStatus.textContent = "Target cleared.";
+            } catch (error) {
+                targetStatus.textContent = "This browser could not clear your target.";
+            }
+        });
+
+        try {
+            var savedTarget = Number(localStorage.getItem(targetKey));
+
+            if (Number.isSafeInteger(savedTarget) && savedTarget > 0) {
+                showTarget(savedTarget);
+            }
+        } catch (error) {
+            targetStatus.textContent = "This browser could not load your saved target.";
+        }
     </script>
 </body>
 </html>

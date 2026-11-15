@@ -1,11 +1,13 @@
-.plate-chat {
+.plate-chat
+ {
     position: fixed;
     right: 16px;
     bottom: 16px;
     z-index: 5;
 }
 
-.plate-chat summary {
+.plate-chat summary
+ {
     width: fit-content;
     margin-left: auto;
     padding: 14px 20px;
@@ -18,11 +20,13 @@
     box-shadow: 0 6px 18px rgba(38, 59, 43, 0.18);
 }
 
-.plate-chat summary::-webkit-details-marker {
+.plate-chat summary::-webkit-details-marker 
+{
     display: none;
 }
 
-.chat-panel {
+.chat-panel
+ {
     position: absolute;
     right: 0;
     bottom: calc(100% + 10px);
@@ -36,19 +40,22 @@
     box-shadow: 0 6px 18px rgba(38, 59, 43, 0.18);
 }
 
-.chat-panel h2 {
+.chat-panel h2 
+{
     margin: 0 0 12px;
     font-family: Georgia, serif;
     font-size: 24px;
 }
 
-#chat-messages {
+#chat-messages
+ {
     max-height: 30vh;
     overflow-y: auto;
     overflow-wrap: anywhere;
 }
 
-#chat-messages p {
+#chat-messages p
+ {
     margin: 0 0 8px;
     padding: 9px 12px;
     background-color: #e4edaa;
@@ -57,23 +64,27 @@
     line-height: 1.4;
 }
 
-#chat-messages .chat-user {
+#chat-messages .chat-user
+ {
     margin-left: 24px;
     background-color: #e7def4;
 }
 
-.chat-panel label {
+.chat-panel label
+ {
     display: block;
     margin: 8px 0 5px;
     font-size: 14px;
 }
 
-.chat-input-row {
+.chat-input-row
+ {
     display: flex;
     gap: 8px;
 }
 
-.chat-input-row input {
+.chat-input-row input
+ {
     flex: 1;
     min-width: 0;
     padding: 8px;
@@ -81,7 +92,8 @@
     border-radius: 8px;
 }
 
-.chat-input-row button {
+.chat-input-row button
+ {
     padding: 8px 12px;
     background-color: #263b2b;
     color: white;
