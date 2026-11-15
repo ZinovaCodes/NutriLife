@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build My Day | NutriLife</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .builder {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 42px 5% 64px;
+        }
+
+        .builder h1 {
+            margin: 0 0 12px;
+            font: normal 48px Georgia, serif;
+        }
+
+        .meal-tabs,
+        .plate-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .meal-tabs {
+            margin: 22px 0;
+        }
+
+        .meal-tabs button,
+        .add-button,
+        .portion-button {
+            color: #263b2b;
+            background-color: #f8f7f2;
+            border: 1px solid #deded4;
+            border-radius: 30px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .meal-tabs button,
+        .add-button {
+            padding: 8px 14px;
+        }
+
+        .meal-tabs button.selected {
+            background-color: #263b2b;
+            color: white;
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            align-items: start;
+            gap: 20px;
+        }
+
+        .food-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .food-card,
+        .current-plate {
+            background-color: #fffdf8;
+            border: 1px solid #deded4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .food-picture {
+            display: grid;
+            place-items: center;
+            min-height: 96px;
+        }
+
+        .food-icon {
+            display: inline-block;
+            font-size: 50px;
+            line-height: 1;
+        }
+
+        .food-info,
+        .plate-details {
+            padding: 14px;
+        }
+
+        .food-info h3 {
+            margin: 0 0 5px;
+            font-size: 16px;
+        }
+
+        .add-button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .add-button:hover,
+        .portion-button:hover {
+            background-color: #e4edaa;
+        }
+
+        .plate-stage {
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background-color: #e4edaa;
+        }
+
+        .builder-plate {
+            position: relative;
+            width: 290px;
+            max-width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: #fffdf5;
+            box-shadow: 0 12px 20px rgba(38, 59, 43, 0.18);
+        }
+
+        .builder-plate::before {
+            content: "";
+            position: absolute;
+            inset: 6%;
+            border: 2px solid #e5e2d6;
+            border-radius: 50%;
+        }
+
+        .plate-slot {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            visibility: hidden;
+            font-size: clamp(26px, 5vw, 42px);
+        }
+
+        .plate-slot.on-plate {
+            visibility: visible;
+        }
+
+        .flying-food {
+            position: fixed;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .plate-heading,
+        .plate-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .plate-heading {
+            padding-bottom: 12px;
+            border-bottom: 1px solid #deded4;
+        }
+
+        .plate-heading p,
+        .plate-heading h2 {
+            margin: 0;
+        }
+
+        .plate-heading .plate-label {
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .plate-heading h2 {
+            font-size: 21px;
+        }
+
+        .plate-total {
+            white-space: nowrap;
+        }
+
+        #total-calories {
+            font: 40px Georgia, serif;
+        }
+
+        .plate-list {
+            list-style: none;
+            margin: 0 0 16px;
+            padding: 0;
+        }
+
+        .plate-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #deded4;
+        }
+
+        .plate-item small {
+            display: block;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .portion-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .portion-button {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+        }
+
+        .plate-actions button {
+            cursor: pointer;
+        }
+
+        .plate-actions button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        @media (max-width: 720px) {
+            .builder-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="index.html">NutriLife.</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="goals.html">Goals &amp; Preferences</a>
+            <a href="build.html">Build My Day</a>
+            <a href="foods.html">Food Explorer</a>
+            <a href="routine.html">My Routine</a>
+        </nav>
+
+        <a class="plate-button" href="build.html">Build a plate ↗</a>
+    </header>
+
+    <main class="builder">
+        <h1>Build My Day</h1>
+        <p>Choose a meal, then add foods to your plate.</p>
+
+        <div class="meal-tabs">
+            <button type="button" onclick="selectMeal(0)">Breakfast</button>
+            <button type="button" onclick="selectMeal(1)">Lunch</button>
+            <button type="button" onclick="selectMeal(2)">Dinner</button>
+            <button type="button" onclick="selectMeal(3)">Snack</button>
+        </div>
+
+        <div class="builder-layout">
+            <section>
+                <h2>Choose your foods</h2>
+                <div class="food-options" id="food-options"></div>
+            </section>
+
+            <section class="current-plate">
+                <div class="plate-stage">
+                    <div class="builder-plate" id="builder-plate"></div>
+                </div>
+
+                <div class="plate-details">
+                    <div class="plate-heading">
+                        <div>
+                            <p class="plate-label">CURRENT PLATE</p>
+                            <h2 id="meal-name">Breakfast</h2>
+                        </div>
+
+                        <p class="plate-total">
+                            <span id="total-calories">0</span> <small>kcal</small>
+                        </p>
+                    </div>
+
+                    <p id="empty-plate">Add a food to start.</p>
+                    <ul class="plate-list" id="plate-list"></ul>
+
+                    <div class="plate-actions">
+                        <button class="plate-button" type="button" id="save-meal"
+                                onclick="saveMeal()">Save breakfast</button>
+                        <a class="goals-button" href="routine.html">My routine ↗</a>
+                        <button class="goals-button" type="button"
+                                onclick="clearPlate()">Clear plate</button>
+                    </div>
+
+                    <p id="save-status" role="status"></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        var foods = [
+            { name: "Egg", icon: "🍳", portion: "1 large egg", kcal: 72, color: "#f5e8c4", x: 35, y: 33 },
+            { name: "Whole wheat toast", icon: "🍞", portion: "1 slice", kcal: 80, color: "#f3dfcd", x: 64, y: 33 },
+            { name: "Avocado", icon: "🥑", portion: "50 g", kcal: 80, color: "#e4edcc", x: 26, y: 52 },
+            { name: "Tomato", icon: "🍅", portion: "1 medium tomato", kcal: 22, color: "#f6dfd7", x: 73, y: 52 },
+            { name: "Broccoli", icon: "🥦", portion: "1 cup chopped", kcal: 31, color: "#e4edda", x: 37, y: 70 },
+            { name: "Cooked rice", icon: "🍚", portion: "½ cup", kcal: 103, color: "#e6eaf2", x: 51, y: 50 },
+            { name: "Grilled chicken", icon: "🍗", portion: "100 g", kcal: 165, color: "#f5dbc9", x: 63, y: 70 }
+        ];
+
+        var mealNames = ["Breakfast", "Lunch", "Dinner", "Snack"];
+        var storageKey = "nutrilife-saved-meals";
+        var savedMeals = readSavedMeals();
+        var mealPortions = mealNames.map(function (name) {
+            return Array.isArray(savedMeals[name]) ? savedMeals[name].slice() : [];
+        });
+
+        var currentMeal = 0;
+        var flights = new Set();
+        var saveButton = document.getElementById("save-meal");
+        var statusMessage = document.getElementById("save-status");
+
+        function readSavedMeals() {
+            try {
+                return JSON.parse(localStorage.getItem(storageKey)) || {};
+            } catch (error) {
+                return {};
+            }
+        }
+
+        function makeFoodCards() {
+            var cards = document.getElementById("food-options");
+            var plate = document.getElementById("builder-plate");
+
+            foods.forEach(function (food, index) {
+                cards.insertAdjacentHTML("beforeend", `
+                    <article class="food-card">
+                        <div class="food-picture" style="background-color: ${food.color}">
+                            <span class="food-icon" id="food-${index}">${food.icon}</span>
+                        </div>
+                        <div class="food-info">
+                            <h3>${food.name}</h3>
+                            <small>${food.portion} per serving</small>
+                            <button class="add-button" type="button"
+                                    aria-label="Add ${food.name}"
+                                    onclick="addFood(${index})">+ Add</button>
+                        </div>
+                    </article>
+                `);
+
+                plate.insertAdjacentHTML("beforeend", `
+                    <span class="food-icon plate-slot" id="slot-${index}"
+                          style="left: ${food.x}%; top: ${food.y}%">${food.icon}</span>
+                `);
+            });
+        }
+
+        function selectMeal(index) {
+            cancelFlights();
+            currentMeal = index;
+
+            var name = mealNames[index];
+            document.getElementById("meal-name").textContent = name;
+            saveButton.textContent = "Save " + name.toLowerCase();
+            statusMessage.textContent = "";
+
+            document.querySelectorAll(".meal-tabs button").forEach(function (button, i) {
+                button.classList.toggle("selected", i === index);
+            });
+
+            updatePlate();
+        }
+
+        function addFood(index) {
+            var source = document.getElementById("food-" + index);
+            var slot = document.getElementById("slot-" + index);
+
+            if (!source.animate ||
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                changePortion(index, 1);
+                return;
+            }
+
+            var start = source.getBoundingClientRect();
+            var end = slot.getBoundingClientRect();
+            var moveX = end.left + end.width / 2 - start.left - start.width / 2;
+            var moveY = end.top + end.height / 2 - start.top - start.height / 2;
+            var scale = end.height / start.height;
+
+            var copy = document.createElement("span");
+            copy.className = "food-icon flying-food";
+            copy.textContent = foods[index].icon;
+            copy.style.left = start.left + "px";
+            copy.style.top = start.top + "px";
+            document.body.appendChild(copy);
+
+            var animation = copy.animate([
+                { transform: "translate(0, 0)" },
+                {
+                    transform: `translate(${moveX * 0.55}px, ${moveY * 0.55 - 42}px) rotate(-12deg)`,
+                    offset: 0.55
+                },
+                { transform: `translate(${moveX}px, ${moveY}px) scale(${scale})` }
+            ], {
+                duration: 650,
+                easing: "ease-in-out"
+            });
+
+            var flight = { animation: animation, copy: copy };
+            flights.add(flight);
+            saveButton.disabled = true;
+
+            animation.onfinish = function () {
+                if (!flights.delete(flight)) {
+                    return;
+                }
+
+                copy.remove();
+
+                // Count the serving only after the food lands.
+                changePortion(index, 1);
+                saveButton.disabled = flights.size > 0;
+            };
+        }
+
+        function cancelFlights() {
+            flights.forEach(function (flight) {
+                flight.animation.cancel();
+                flight.copy.remove();
+            });
+
+            flights.clear();
+            saveButton.disabled = false;
+        }
+
+        function changePortion(index, amount) {
+            var portions = mealPortions[currentMeal];
+            portions[index] = Math.max(0, (portions[index] || 0) + amount);
+            statusMessage.textContent = "";
+            updatePlate();
+        }
+
+        function removeFood(index) {
+            mealPortions[currentMeal][index] = 0;
+            statusMessage.textContent = "";
+            updatePlate();
+        }
+
+        function clearPlate() {
+            cancelFlights();
+            mealPortions[currentMeal] = [];
+            statusMessage.textContent = "";
+            updatePlate();
+        }
+
+        function updatePlate() {
+            var portions = mealPortions[currentMeal];
+            var list = document.getElementById("plate-list");
+            var total = 0;
+            var rows = "";
+
+            foods.forEach(function (food, index) {
+                var quantity = portions[index] || 0;
+                var slot = document.getElementById("slot-" + index);
+
+                slot.classList.toggle("on-plate", quantity > 0);
+
+                if (quantity === 0) {
+                    return;
+                }
+
+                var subtotal = food.kcal * quantity;
+                total += subtotal;
+
+                rows += `
+                    <li class="plate-item">
+                        <div>
+                            <strong>${food.name}</strong>
+                            <small>${food.portion} per serving · ~${subtotal} kcal</small>
+                        </div>
+
+                        <div class="portion-controls">
+                            <button type="button" class="portion-button"
+                                    aria-label="Subtract one serving of ${food.name}"
+                                    onclick="changePortion(${index}, -1)">−</button>
+                            <span>${quantity}</span>
+                            <button type="button" class="portion-button"
+                                    aria-label="Add one serving of ${food.name}"
+                                    onclick="addFood(${index})">+</button>
+                            <button type="button" class="portion-button"
+                                    aria-label="Remove ${food.name}"
+                                    onclick="removeFood(${index})">×</button>
+                        </div>
+                    </li>
+                `;
+            });
+
+            list.innerHTML = rows;
+            document.getElementById("empty-plate").hidden = rows !== "";
+            document.getElementById("total-calories").textContent = total;
+        }
+
+        function saveMeal() {
+            var name = mealNames[currentMeal];
+            var meals = readSavedMeals();
+            meals[name] = mealPortions[currentMeal].slice();
+
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(meals));
+                statusMessage.textContent = name + " saved in this browser.";
+            } catch (error) {
+                statusMessage.textContent = "This browser could not save your meal.";
+            }
+        }
+
+        makeFoodCards();
+        selectMeal(0);
+    </script>
+</body>
+</html>
