@@ -1,41 +1,22 @@
-body
- {
+body {
+    margin: 0;
     background-color: #f8f7f2;
     color: #263b2b;
     font-family: Arial, sans-serif;
-    margin: 0;
 }
 
-nav 
-{
-    text-align: center;
-    padding: 8px 0;
-}
-
-nav a 
-{
-    color: #263b2b;
-    text-decoration: none;
-    margin: 0 6px;
-    font-size: 14px;
-}
-h1, p 
-{
-    margin-left: 16px;
-    margin-right: 16px;
-}
-header
- {
+/* Header */
+header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
+    gap: 12px;
     padding: 10px 5%;
     border-bottom: 1px solid #deded4;
 }
 
-.logo
- {
+.logo {
     color: #263b2b;
     font-family: Georgia, serif;
     font-size: 28px;
@@ -43,8 +24,19 @@ header
     text-decoration: none;
 }
 
-.plate-button
- {
+nav {
+    text-align: center;
+    padding: 8px 0;
+}
+
+nav a {
+    color: #263b2b;
+    text-decoration: none;
+    margin: 0 6px;
+    font-size: 14px;
+}
+
+.plate-button {
     background-color: #263b2b;
     color: white;
     padding: 12px 20px;
@@ -52,21 +44,30 @@ header
     text-decoration: none;
     font-weight: bold;
 }
-.hero
-{
+
+/* Homepage introduction */
+.hero {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 32px;
     padding: 70px 5%;
 }
 
-.hero-label 
-{
+.hero-text,
+.plate-panel {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.hero-label {
     margin: 0 0 16px;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
 }
 
-.hero h1
-{
+.hero h1 {
     margin: 0 0 20px;
     font-family: Georgia, serif;
     font-size: 64px;
@@ -74,9 +75,26 @@ header
     line-height: 1.05;
 }
 
-.hero-description 
-{
+.hero-description {
     margin: 0;
     max-width: 420px;
     line-height: 1.6;
+}
+
+/* Plate panel */
+.plate-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 380px;
+    background-color: #e4edaa;
+    border-radius: 32px;
+}
+
+.plate {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background-color: #fffdf5;
+    box-shadow: 0 12px 20px rgba(38, 59, 43, 0.18);
 }
