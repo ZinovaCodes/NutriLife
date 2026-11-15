@@ -1,6 +1,6 @@
 # NutriLife
 
-NutriLife is a front end meal planning website for our Web Programming course. Users can build plates for breakfast, lunch, dinner, and snacks, then review their saved meals in My Routine.
+NutriLife is a front end meal planning website. Users can build plates for breakfast, lunch, dinner, and snacks, then review their saved meals in My Routine.
 
 ## Pages
 
@@ -24,7 +24,7 @@ NutriLife is a front end meal planning website for our Web Programming course. U
 - HTML for the page structure
 - CSS for styling, layouts, and animations
 - JavaScript for the plate builder, calorie totals, and Plate Chat
-- `localStorage` to save meals and the daily target in the browser
+- localStorage to save meals and the daily target in the browser
 
 ## Project status
 
