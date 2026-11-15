@@ -375,6 +375,24 @@
         } catch (error) {
             targetStatus.textContent = "This browser could not load your saved target.";
         }
+		
+var mealCards = document.querySelectorAll(".routine-meal");
+
+mealCards.forEach(function (card, index) {
+    var name = mealNames[index];
+    var editLink = document.createElement("a");
+
+    editLink.className = "goals-button";
+    editLink.href = "build.html?meal=" + name.toLowerCase();
+    editLink.textContent = "Edit " + name.toLowerCase() + " ↗";
+
+    card.appendChild(editLink);
+});
+		
+		
+		
+		
+		
     </script>
 </body>
 </html>

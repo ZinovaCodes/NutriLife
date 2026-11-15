@@ -545,8 +545,15 @@
             }
         }
 
-        makeFoodCards();
-        selectMeal(0);
-    </script>
+  makeFoodCards();
+
+var requestedMeal = new URLSearchParams(window.location.search).get("meal");
+var mealIndex = ["breakfast", "lunch", "dinner", "snack"].indexOf(requestedMeal);
+
+selectMeal(mealIndex === -1 ? 0 : mealIndex);
+
+
+
+</script>
 </body>
 </html>
