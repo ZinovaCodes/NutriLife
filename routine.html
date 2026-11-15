@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<head>
+   
+    <title>My Routine | NutriLife</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .routine {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 42px 5% 64px;
+        }
+
+        .routine h1 {
+            margin: 0 0 12px;
+            font: normal 48px Georgia, serif;
+        }
+
+        .routine-layout {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 20px;
+            margin-top: 26px;
+        }
+
+        .routine-meals {
+            flex: 2 1 340px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .routine-meal,
+        .routine-total {
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .routine-meal {
+            background-color: #fffdf8;
+            border: 1px solid #deded4;
+        }
+
+        .routine-meal h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .meal-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .routine-meal ul {
+            padding-left: 20px;
+            line-height: 1.7;
+        }
+
+        .routine-total {
+            flex: 1 1 240px;
+            background-color: #263b2b;
+            color: #fffdf5;
+        }
+
+        .routine-total h2 {
+            margin: 0;
+            color: #e4edaa;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .daily-number {
+            margin: 10px 0;
+            font: normal 48px Georgia, serif;
+        }
+
+        .daily-number small {
+            font: bold 14px Arial, sans-serif;
+        }
+
+        .routine-total .banner-button {
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="index.html">NutriLife.</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="goals.html">Goals &amp; Preferences</a>
+            <a href="build.html">Build My Day</a>
+            <a href="foods.html">Food Explorer</a>
+            <a href="routine.html">My Routine</a>
+        </nav>
+
+        <a class="plate-button" href="build.html">Build a plate ↗</a>
+    </header>
+
+    <main class="routine">
+        <h1>My Routine</h1>
+        <p>See your saved meals and how their estimated calories add up.</p>
+        <p id="routine-status" hidden></p>
+
+        <div class="routine-layout">
+            <div class="routine-meals" id="routine-meals"></div>
+
+            <aside class="routine-total">
+                <h2>Planned daily calories</h2>
+                <p class="daily-number">
+                    <span id="daily-total">0</span> <small>kcal</small>
+                </p>
+                <p>Estimated total from your saved meals.</p>
+                <a class="banner-button" href="build.html">Back to the plate builder ↗</a>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        // Keep this list in the same order as the foods in build.html.
+        var foods = [
+            { name: "Egg", kcal: 72 },
+            { name: "Whole wheat toast", kcal: 80 },
+            { name: "Avocado", kcal: 80 },
+            { name: "Tomato", kcal: 22 },
+            { name: "Broccoli", kcal: 31 },
+            { name: "Cooked rice", kcal: 103 },
+            { name: "Grilled chicken", kcal: 165 }
+        ];
+
+        var mealNames = ["Breakfast", "Lunch", "Dinner", "Snack"];
+        var savedMeals = {};
+
+        try {
+            savedMeals = JSON.parse(
+                localStorage.getItem("nutrilife-saved-meals")
+            ) || {};
+        } catch (error) {
+            var message = document.getElementById("routine-status");
+            message.textContent = "This browser could not load your saved meals.";
+            message.hidden = false;
+        }
+
+        var mealContainer = document.getElementById("routine-meals");
+        var dailyTotal = 0;
+
+        mealNames.forEach(function (name) {
+            var portions = Array.isArray(savedMeals[name]) ? savedMeals[name] : [];
+            var mealTotal = 0;
+            var items = "";
+
+            foods.forEach(function (food, index) {
+                var quantity = portions[index];
+
+                if (Number.isInteger(quantity) && quantity > 0) {
+                    var subtotal = food.kcal * quantity;
+                    mealTotal += subtotal;
+                    items += `<li>${quantity} × ${food.name} · ~${subtotal} kcal</li>`;
+                }
+            });
+
+            dailyTotal += mealTotal;
+
+            mealContainer.insertAdjacentHTML("beforeend", `
+                <section class="routine-meal">
+                    <div class="meal-heading">
+                        <h2>${name}</h2>
+                        <strong>${mealTotal} kcal</strong>
+                    </div>
+
+                    ${items ? `<ul>${items}</ul>` : "<p>No foods saved for this meal yet.</p>"}
+                </section>
+            `);
+        });
+
+        document.getElementById("daily-total").textContent = dailyTotal;
+    </script>
+</body>
+</html>
