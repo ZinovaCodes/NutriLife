@@ -81,7 +81,7 @@ nav a {
     line-height: 1.6;
 }
 
-/* Plate panel */
+/* Plate and food icons */
 .plate-panel {
     display: flex;
     justify-content: center;
@@ -110,4 +110,29 @@ nav a {
     gap: 12px;
     font-size: 52px;
     line-height: 1;
+}
+
+/* Food animation */
+.food-row span {
+    animation: float-food 2s ease-in-out infinite alternate;
+}
+
+.food-row span:last-child {
+    animation-delay: 0.4s;
+}
+
+@keyframes float-food {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .food-row span {
+        animation: none;
+    }
 }
