@@ -36,13 +36,30 @@ nav a {
     font-size: 14px;
 }
 
-.plate-button {
-    background-color: #263b2b;
-    color: white;
+/* Buttons */
+.plate-button,
+.goals-button {
     padding: 12px 20px;
+    border: 1px solid #263b2b;
     border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
+}
+
+.plate-button {
+    background-color: #263b2b;
+    color: white;
+}
+
+.goals-button {
+    color: #263b2b;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
 }
 
 /* Homepage introduction */
@@ -97,7 +114,6 @@ nav a {
     border-radius: 50%;
     background-color: #fffdf5;
     box-shadow: 0 12px 20px rgba(38, 59, 43, 0.18);
-
     display: flex;
     flex-direction: column;
     justify-content: center;
