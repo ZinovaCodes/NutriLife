@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     background-color: #f8f7f2;
@@ -5,7 +9,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Header */
+
 header {
     display: flex;
     align-items: center;
@@ -36,11 +40,12 @@ nav a {
     font-size: 14px;
 }
 
-/* Buttons */
+
 .plate-button,
-.goals-button {
+.goals-button,
+.banner-button {
+    display: inline-block;
     padding: 12px 20px;
-    border: 1px solid #263b2b;
     border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
@@ -49,10 +54,12 @@ nav a {
 .plate-button {
     background-color: #263b2b;
     color: white;
+    border: 1px solid #263b2b;
 }
 
 .goals-button {
     color: #263b2b;
+    border: 1px solid #263b2b;
 }
 
 .hero-buttons {
@@ -62,7 +69,7 @@ nav a {
     margin-top: 24px;
 }
 
-/* Homepage introduction */
+
 .hero {
     display: flex;
     align-items: center;
@@ -72,7 +79,7 @@ nav a {
 }
 
 .hero-text,
-.plate-panel {
+.hero .plate-panel {
     flex: 1 1 360px;
     min-width: 0;
 }
@@ -87,7 +94,7 @@ nav a {
 .hero h1 {
     margin: 0 0 20px;
     font-family: Georgia, serif;
-    font-size: 64px;
+    font-size: clamp(38px, 5vw, 64px);
     font-weight: normal;
     line-height: 1.05;
 }
@@ -98,19 +105,24 @@ nav a {
     line-height: 1.6;
 }
 
-/* Plate and food icons */
-.plate-panel {
+
+.plate-panel,
+.story-panel {
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 32px;
+}
+
+.plate-panel {
     min-height: 380px;
     background-color: #e4edaa;
-    border-radius: 32px;
 }
 
 .plate {
     width: 260px;
-    height: 260px;
+    max-width: 85%;
+    aspect-ratio: 1;
     border-radius: 50%;
     background-color: #fffdf5;
     box-shadow: 0 12px 20px rgba(38, 59, 43, 0.18);
@@ -121,14 +133,18 @@ nav a {
     gap: 8px;
 }
 
-.food-row {
+.food-row,
+.story-food-row {
     display: flex;
+    justify-content: center;
     gap: 12px;
-    font-size: 52px;
     line-height: 1;
 }
 
-/* Food animation */
+.food-row {
+    font-size: 52px;
+}
+
 .food-row span {
     animation: float-food 2s ease-in-out infinite alternate;
 }
@@ -138,17 +154,169 @@ nav a {
 }
 
 @keyframes float-food {
-    from {
-        transform: translateY(0);
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+}
+
+
+.scroll-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 5%;
+    padding: 16px 0;
+    border-top: 1px solid #deded4;
+    font-size: 14px;
+}
+
+.scroll-row a {
+    color: #263b2b;
+}
+
+.plate-story {
+    display: flex;
+    align-items: flex-start;
+    gap: 5%;
+    margin: 0 5%;
+    padding: 85px 0 48px;
+}
+
+.story-panel,
+.story-steps {
+    flex: 1;
+    min-width: 0;
+}
+
+.story-panel {
+    position: sticky;
+    top: 16px;
+    min-height: 390px;
+    padding: 24px 0;
+    background-color: #e7def4;
+}
+
+.story-plate {
+    position: relative;
+    width: 355px;
+    gap: 18px;
+}
+
+
+.story-plate::before {
+    content: "";
+    position: absolute;
+    inset: 6%;
+    border: 2px solid #e5e2d6;
+    border-radius: 50%;
+}
+
+.story-food-row {
+    position: relative;
+    gap: 20px;
+    font-size: clamp(42px, 6vw, 78px);
+}
+
+.story-food {
+    transition: opacity 0.4s, transform 0.5s;
+}
+
+.animate-food .story-food {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.8);
+}
+
+.animate-food .show-food {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+.story-step {
+    padding: 35px 0 42px;
+    border-bottom: 1px solid #deded4;
+}
+
+.story-step:last-child {
+    border-bottom: none;
+}
+
+.story-step h2,
+.builder-banner h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4.5vw, 62px);
+    font-weight: normal;
+    line-height: 1.05;
+}
+
+.story-description {
+    max-width: 430px;
+    margin: 16px 0 0;
+    line-height: 1.6;
+}
+
+
+.builder-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0 5% 64px;
+    padding: 32px;
+    background-color: #263b2b;
+    color: #fffdf5;
+    border-radius: 28px;
+}
+
+.builder-banner .hero-label {
+    color: #e4edaa;
+}
+
+.banner-button {
+    background-color: #e4edaa;
+    color: #263b2b;
+}
+
+
+@media (max-width: 700px) {
+    .plate-story {
+        display: block;
+        padding-top: 42px;
     }
 
-    to {
-        transform: translateY(-6px);
+    .story-panel {
+        z-index: 1;
+        top: 0;
+        min-height: 0;
+        padding: 12px 0;
+    }
+
+    .story-plate {
+        width: 160px;
+        gap: 8px;
+    }
+
+    .story-food-row {
+        font-size: 34px;
+    }
+
+    .story-step {
+        padding: 30px 0;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     .food-row span {
         animation: none;
+    }
+
+    .story-food {
+        transition: none;
     }
 }

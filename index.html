@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutriLife</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +19,7 @@
             <a href="routine.html">My Routine</a>
         </nav>
 
-        <a class="plate-button" href="build.html">Build a plate</a>
+        <a class="plate-button" href="build.html">Build a plate ↗</a>
     </header>
 
     <section class="hero">
@@ -33,7 +34,7 @@
             </p>
 
             <div class="hero-buttons">
-                <a class="plate-button" href="build.html">Build my first plate</a>
+                <a class="plate-button" href="build.html">Build my first plate ↗</a>
                 <a class="goals-button" href="goals.html">Set my goals</a>
             </div>
         </div>
@@ -44,7 +45,6 @@
                     <span>🍳</span>
                     <span>🍞</span>
                 </div>
-
                 <div class="food-row">
                     <span>🥑</span>
                     <span>🍅</span>
@@ -52,6 +52,88 @@
             </div>
         </div>
     </section>
+
+    <div class="scroll-row">
+        <span>01 / A day on your plate</span>
+        <a href="#how-it-works">Scroll to see a plate come together ↓</a>
+    </div>
+
+    <section class="plate-story" id="how-it-works">
+        <div class="story-panel">
+            <div class="plate story-plate">
+                <div class="story-food-row">
+                    <span class="story-food">🍚</span>
+                    <span class="story-food">🥦</span>
+                </div>
+                <div class="story-food-row">
+                    <span class="story-food">🍗</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-steps">
+            <div class="story-step">
+                <p class="hero-label">01 / PICK A MEAL</p>
+                <h2>Start with an empty plate.</h2>
+                <p class="story-description">
+                    Choose breakfast, lunch, dinner, or a snack.
+                    Each one gets its own plate.
+                </p>
+            </div>
+
+            <div class="story-step">
+                <p class="hero-label">02 / ADD A FEW FAVORITES</p>
+                <h2>Make it yours.</h2>
+                <p class="story-description">
+                    Add food and change portions. The plate and the
+                    estimated calories update together.
+                </p>
+            </div>
+
+            <div class="story-step">
+                <p class="hero-label">03 / PUT IT TOGETHER</p>
+                <h2>See your whole day.</h2>
+                <p class="story-description">
+                    Save each plate and see how your meals add up
+                    against your daily calorie target.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="builder-banner">
+        <div>
+            <p class="hero-label">YOUR NEXT MEAL STARTS HERE</p>
+            <h2>What’s on your plate?</h2>
+        </div>
+
+        <a class="banner-button" href="build.html">Open the plate builder ↗</a>
+    </section>
+
+    <script>
+        var story = document.getElementById("how-it-works");
+        var steps = document.querySelectorAll(".story-step");
+        var foods = document.querySelectorAll(".story-food");
+
+        function updatePlate() {
+            var revealLine = window.innerHeight * 0.75;
+
+            for (var i = 0; i < steps.length; i++) {
+                var stepTop = steps[i].getBoundingClientRect().top;
+
+                if (stepTop < revealLine) {
+                    foods[i].classList.add("show-food");
+                } else {
+                    foods[i].classList.remove("show-food");
+                }
+            }
+        }
+
+        story.classList.add("animate-food");
+        window.addEventListener("scroll", updatePlate);
+        window.addEventListener("resize", updatePlate);
+        updatePlate();
+    </script>
 
 </body>
 </html>
