@@ -201,9 +201,12 @@ aside {
 
 #open_builder {
 	background-color: transparent;
-	color: #263b2b;
 	border: 1px solid #263b2b;
 	margin-left: 6px;
+}
+#open_builder a{
+	text-decoration: none;
+	color: #263b2b;
 }
 
 #confirmation {
