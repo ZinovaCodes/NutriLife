@@ -26,8 +26,4 @@ NutriLife is a front end meal planning website. Users can build plates for break
 - JavaScript for the plate builder, calorie totals, and Plate Chat
 - localStorage to save meals and the daily target in the browser
 
-## Project status
 
-Home, Build My Day, and My Routine have been tested together. Goals & Preferences and Food Explorer are being developed by teammate and will be tested with the rest of the site once integrated.
-
-Food calorie values are sample estimates for the course demo.
