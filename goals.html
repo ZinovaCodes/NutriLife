@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Goals & Preferences</title>
+
+    <link rel="stylesheet" href="goals.css">
+    <script src="goals.js" defer></script>
+</head>
+
+<body>
+		<header>
+			<a class="logo" href="index.html">NutriLife.</a>
+
+			<nav>
+				<a href="index.html">Home</a>
+				<a href="goals.html">Goals &amp; Preferences</a>
+				<a href="build.html">Build My Day</a>
+				<a href="foods.html">Food Explorer</a>
+				<a href="routine.html">My Routine</a>
+			</nav>
+
+			<a class="plate-button" href="build.html">Build a plate ↗</a>
+				
+		</header>
+		
+		<div id="page-info">
+			<p>PLATEFUL / 02</p>
+			<h1>Goals &amp; preferences</h1>
+			<p>Set your goal, estimate your BMI and daily calories, and customize the foods you see.</p>
+		</div>
+		
+		<div id="container">
+			<div id="form">
+				<p><label>Planning goal</label><br>
+				<select id="planType" name="plan_type">
+				<option value="Plan my meals" selected>Plan my meals</option>
+				<option value="Maintain weight">Maintain weight</option>
+				<option value="Gain weight">Gain weight</option>
+				<option value="Lose weight">Lose weight</option>
+				</select></p>
+				
+				<div id="calculate">
+					<p>
+						<label>Adult BMI &amp; calorie estimate</label><br>
+						<input type="checkbox" style= "font-weight: bold;" required >I'm 20 or older and am not pregnant or breastfeeding.
+					</p>
+					
+					<p id="AHW">
+						<label>Age</label><br>
+						<input type="number" id="age" name="age" placeholder="Years" min="20" step="1" required><br>
+						<label>Height (cm)</label><br>
+						<input type="number" id="height" name="height" placeholder="cm" min="100" step="0.1" required><br>
+						<label>Weight (kg)</label><br>
+						<input type="number" id="weight" name="weight" placeholder="kg" min="25" step="0.1" required><br>
+					<p>
+					
+					<p id="AHW">
+						<label>Calorie equation</label><br>
+						<select id="calEq" name="equation">
+						<option value="Choose an equation" selected>Choose an equation</option>
+						<option value="Female equation">Female equation</option>
+						<option value="Male equation">Male equation</option>
+						</select><br>
+						
+						<label>Activity level</label><br>
+						<select id="actLevel" name="activity level">
+						<option value="Choose activity" selected>Choose activity</option>
+						<option value="Mostly seated">Mostly seated</option>
+						<option value="Lightly active">Lightly active</option>
+						<option value="Moderately active">Moderately active</option>
+						<option value="Very active">Very active</option>
+						</select>
+					<p>
+					
+					<p>Measurements stay in this session.</p>
+					
+				</div>
+				
+				<p>
+					
+					<label>Food preferences</label><br>
+					<input type="checkbox" value="veg only" id="veg_only">Vegetarian foods only<br>
+					
+					<label>Hide these foods</label><br>
+					<input type="checkbox" id="non-veg" value="egg">Egg
+					<input type="checkbox" id="veg" value="whole wheat toast">Whole wheat toast
+					<input type="checkbox" id="veg" value="avocado">Avocado
+					<input type="checkbox" id="veg" value="cooked rice">Cooked rice<br>
+					
+					<input type="checkbox" id="non-veg" value="grilled chicken">Grilled chicken
+					<input type="checkbox" id="veg" value="broccoli">Broccoli
+					<input type="checkbox" id="veg" value="apple">Apple
+					<input type="checkbox" id="veg" value="plain yogurt">Plain yogurt<br>
+					
+					<input type="checkbox" id="veg" value="hummus">Hummus
+					<input type="checkbox" id="veg" value="tomato">Tomato
+					<input type="checkbox" id="veg" value="blueberries">Blueberries
+					<input type="checkbox" id="veg" value="carrots">Carrots<br>
+					
+					<input id="submit_btn" type="submit" value="Calculate &amp; save" onclick="clac()">
+					<button type="button" id="open_builder"><a href="build.html">Open builder</a></button>
+					
+					<p id="confirmation"></p>
+				</p>
+				
+			</div>
+			
+			<aside>
+				<p>YOUR SETTINGS</p>
+				<h2>A day built around you.</h2>
+				<div id="output">
+					<div id=dyOp>
+						<p>Adult BMI<br><span id="BMI">____</span></p>
+						<p>Daily calorie estimate<br><span id="calorie">____</span></p>
+					</div>
+					<p>Confirm the adult calculator option and enter age, height, and weight.</p>
+					<label id="plan_type"></label>
+					<p id="target"></p>
+					<p id="ddinfo" onclick="drop()">How we estimate</p>
+					<p id="dropdown">
+						BMI is weight in kilograms divided by height in meters squared. It’s a screening measure.The calorie estimate uses the Mifflin–St Jeor resting energy equation, an approximate activity multiplier, and a 250 kcal classroom adjustment for gain or loss. Individual needs vary.
+						<a href="https://www.cdc.gov/bmi/adult-calculator/index.html">CDC adult BMI</a>&bull;
+						<a href="https://pubmed.ncbi.nlm.nih.gov/2305711/">Mifflin–St Jeor study</a>
+					</p>
+				</div>
+			</aside>
+		</div>
+</body>
+</html>

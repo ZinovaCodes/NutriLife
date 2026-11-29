@@ -1,0 +1,281 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	background-color: rgb(248, 247, 242);
+	font-family: Arial, sans-serif;
+	color: #263b2b;
+	margin: 0;
+}
+
+p:empty {
+	display: none;
+}
+header {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	background-color: rgb(248, 247, 242);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 10px 5%;
+	border-bottom: 1px solid #deded4;
+}
+
+.logo {
+	color: #263b2b;
+	font-family: Georgia, serif;
+	font-size: 28px;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+nav {
+	text-align: center;
+	padding: 8px 0;
+}
+
+nav a {
+	color: #263b2b;
+	text-decoration: none;
+	margin: 0 6px;
+	font-size: 14px;
+}
+
+.plate-button {
+	display: inline-block;
+	padding: 12px 20px;
+	border-radius: 30px;
+	text-decoration: none;
+	font-weight: bold;
+	background-color: #263b2b;
+	color: white;
+	border: 1px solid #263b2b;
+}
+#page-info {
+	padding: 20px 50px 10px;
+}
+
+#page-info p:first-child {
+	margin: 0 0 6px;
+	font-size: 11px;
+	font-weight: bold;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+}
+
+#page-info h1 {
+	margin: 0 0 8px;
+	font-family: Georgia, serif;
+	font-size: 56px;
+	font-weight: normal;
+	letter-spacing: -0.02em;
+	color: #1f2a22;
+}
+
+#page-info p:last-child {
+	margin: 0;
+	font-size: 14px;
+	color: #5b6359;
+}
+#container {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 20px;
+	padding: 10px 50px 40px;
+}
+
+#form {
+	flex: 3;
+	background-color: rgb(255, 254, 250);
+	border: 1px solid #e6e5da;
+	border-radius: 20px;
+	padding: 24px;
+	font-size: 13px;
+}
+
+aside {
+	flex: 2;
+	background-color: rgb(231, 222, 244);
+	border-radius: 20px;
+	padding: 24px;
+}
+#form p {
+	margin: 0 0 16px;
+}
+
+#form label {
+	display: block;
+	margin: 14px 0 6px;
+	font-weight: bold;
+	font-size: 12px;
+}
+
+#form select,
+#form input:not([type="checkbox"]) {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	font-size: 14px;
+	color: #263b2b;
+	background-color: #fff;
+	border: 1px solid rgb(205, 209, 197);
+	border-radius: 10px;
+}
+
+#form label span {
+	font-weight: normal;
+	font-size: 10px;
+	color: #5b6359;
+}
+#calculate {
+	background-color: #f1f0e4;
+	border: 1px solid #dcdccc;
+	border-radius: 16px;
+	padding: 14px 18px;
+	margin-bottom: 20px;
+}
+
+#calculate > p:first-child {
+	font-size: 12px;
+	color: #1f6f5c;
+}
+
+#calculate > p:first-child label {
+	color: #263b2b;
+	margin-top: 0;
+}
+
+#calculate > p:last-child {
+	font-size: 11px;
+	color: #5b6359;
+	margin-bottom: 0;
+}
+#AHW {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: auto auto;
+	grid-auto-columns: 1fr;
+	column-gap: 14px;
+}
+#AHW br {
+	display: none;
+}
+
+#AHW label {
+	margin: 0 0 6px;
+}
+#form input[type="checkbox"] {
+	accent-color: #263b2b;
+	margin: 6px 4px 6px 14px;
+	vertical-align: middle;
+}
+
+#form br + input[type="checkbox"] {
+	margin-left: 0;
+}
+#form input#submit_btn,
+#open_builder {
+	display: inline-block;
+	width: auto;
+	height: auto;
+	padding: 12px 20px;
+	margin-top: 16px;
+	border-radius: 30px;
+	font-family: Arial, sans-serif;
+	font-size: 13px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+#form input#submit_btn{
+	background-color: #263b2b;
+	color: #fff;
+	border: 1px solid #263b2b;
+}
+
+#open_builder {
+	background-color: transparent;
+	color: #263b2b;
+	border: 1px solid #263b2b;
+	margin-left: 6px;
+}
+
+#confirmation {
+	margin: 12px 0 0;
+	font-size: 12px;
+	color: #1f6f5c;
+}
+
+aside > p:first-child {
+	margin: 0 0 14px;
+	font-size: 10px;
+	font-weight: bold;
+	letter-spacing: 0.15em;
+}
+
+aside h2 {
+	margin: 0 0 16px;
+	font-family: Georgia, serif;
+	font-size: 34px;
+	font-weight: normal;
+	letter-spacing: -0.01em;
+	color: #1f2a22;
+}
+
+#dyOp {
+	display: flex;
+	flex-direction: row;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+#dyOp > p {
+	flex: 1;
+	margin: 0;
+	padding: 14px 16px;
+	background-color: rgb(248, 244, 252);
+	border-radius: 14px;
+	font-size: 11px;
+	font-weight: normal;
+}
+
+#dyOp span {
+	display: block;
+	margin-top: 4px;
+	font-size: 20px;
+	font-weight: bold;
+}
+
+#output > p {
+	font-size: 13px;
+	margin: 0 0 14px;
+}
+
+#output #plan_type {
+	display: block;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+#output #target {
+	margin: 2px 0 14px;
+}
+
+#ddinfo{
+	cursor: pointer;
+	font-size: 11px;
+	font-weight: bold;
+	color: black;
+}
+#ddinfo:hover{
+	font-size: 15px;
+}
+#dropdown{
+	display: none;
+}
