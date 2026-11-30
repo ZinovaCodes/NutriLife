@@ -17,6 +17,7 @@ function showMessage(text, isSuccess) {
 }
 
 function clac() {
+	savePreferences();
 	var adultBox = document.querySelector('#calculate input[type="checkbox"]');
 	var age = Number(document.getElementById("age").value);
 	var heightCm = Number(document.getElementById("height").value);
@@ -90,3 +91,37 @@ function clac() {
 	
 	showMessage("Success! Your BMI and daily calorie estimate have been calculated and saved.", true);
 }
+function savePreferences() {
+	var vegOnly = document.getElementById("veg_only").checked;
+	var hidden = [];
+
+	// every checkbox with a value is a food (the adult checkbox has none)
+	document.querySelectorAll('#form input[type="checkbox"][value]').forEach(function (box) {
+		if (box.id !== "veg_only" && box.checked) {
+			hidden.push(box.value);
+		}
+	});
+
+	localStorage.setItem("nutrilife-preferences", JSON.stringify({
+		vegOnly: vegOnly,
+		hidden: hidden
+	}));
+}
+
+// Tick the boxes again when the user comes back to this page
+function loadPreferences() {
+	try {
+		var saved = JSON.parse(localStorage.getItem("nutrilife-preferences"));
+		if (!saved) return;
+
+		document.getElementById("veg_only").checked = saved.vegOnly;
+
+		document.querySelectorAll('#form input[type="checkbox"][value]').forEach(function (box) {
+			if (box.id !== "veg_only") {
+				box.checked = saved.hidden.indexOf(box.value) !== -1;
+			}
+		});
+	} catch (error) {}
+}
+
+loadPreferences();
