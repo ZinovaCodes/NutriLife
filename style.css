@@ -368,6 +368,7 @@ nav a
 	{
         animation: none;
     }
+}
 .site-footer {
     margin-top: 48px;
     background-color: #f8f7f2;
@@ -409,4 +410,3 @@ nav a
 	{
         transition: none;
     }
-}
