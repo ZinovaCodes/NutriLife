@@ -95,7 +95,6 @@ function savePreferences() {
 	var vegOnly = document.getElementById("veg_only").checked;
 	var hidden = [];
 
-	// every checkbox with a value is a food (the adult checkbox has none)
 	document.querySelectorAll('#form input[type="checkbox"][value]').forEach(function (box) {
 		if (box.id !== "veg_only" && box.checked) {
 			hidden.push(box.value);
@@ -108,7 +107,6 @@ function savePreferences() {
 	}));
 }
 
-// Tick the boxes again when the user comes back to this page
 function loadPreferences() {
 	try {
 		var saved = JSON.parse(localStorage.getItem("nutrilife-preferences"));
