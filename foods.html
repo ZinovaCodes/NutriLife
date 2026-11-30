@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food Explorer | NutriLife</title>
+    <link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="foods.css">
+	<script src="foods.js" defer></script>
+
+    
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">NutriLife.</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="goals.html">Goals &amp; Preferences</a>
+            <a href="build.html">Build My Day</a>
+            <a href="foods.html">Food Explorer</a>
+            <a href="routine.html">My Routine</a>
+        </nav>
+
+        <a class="plate-button" href="build.html">Build a plate ↗</a>
+    </header>
+
+    <main class="explorer">
+        <p class="page-label">PLATEFUL / 04</p>
+        <h1>Food explorer.</h1>
+        <p class="intro">Browse by food group, compare serving sizes, and bring a food or recipe into a meal.</p>
+
+        <div class="controls">
+            <div>
+                <label for="search">Find a food</label>
+                <input id="search" type="search" placeholder="Search foods" oninput="showFoods()">
+            </div>
+
+            <div>
+                <label for="group-select">Food group</label>
+                <select id="group-select" onchange="showFoods()"></select>
+            </div>
+
+            <div>
+                <label for="meal-select">Add to</label>
+                <select id="meal-select">
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Snack">Snack</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="add-status" role="status"></p>
+
+        <div class="food-grid" id="food-grid"></div>
+        <p id="no-results" hidden>No foods match your search. Try a different word or group.</p>
+
+        <section class="recipes">
+            <p class="page-label">MIX AND MATCH</p>
+            <h2>Recipe ideas.</h2>
+            <div class="recipe-grid" id="recipe-grid"></div>
+        </section>
+    </main>
+	<footer class="site-footer">
+    <div class="footer-inner">
+        <a class="footer-brand" href="index.html">
+            <span class="footer-name">NutriLife.</span>
+        </a>
+        <p class="footer-note">Interactive nutrition planner · Web course prototype</p>
+    </div>
+	</footer>
+</body>
+</html>
