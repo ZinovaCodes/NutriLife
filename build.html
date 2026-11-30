@@ -369,14 +369,36 @@
                 return {};
             }
         }
+		
+		var nonVegFoods = ["egg", "grilled chicken"];
 
+		function readPreferences() {
+			try {
+				return JSON.parse(localStorage.getItem("nutrilife-preferences")) || {};
+			} catch (error) {
+				return {};
+			}
+		}
+
+		var preferences = readPreferences();
+
+		function isFoodHidden(food) {
+			var name = food.name.toLowerCase();
+
+			if ((preferences.hidden || []).indexOf(name) !== -1) {
+				return true;
+			}
+
+			return preferences.vegOnly === true && nonVegFoods.indexOf(name) !== -1;
+		}
+		
         function makeFoodCards() {
             var cards = document.getElementById("food-options");
             var plate = document.getElementById("builder-plate");
 
             foods.forEach(function (food, index) {
                 cards.insertAdjacentHTML("beforeend", `
-                    <article class="food-card">
+                    <article class="food-card" ${isFoodHidden(food) ? 'style="display: none"' : ""}>
                         <div class="food-picture" style="background-color: ${food.color}">
                             <span class="food-icon" id="food-${index}">${food.icon}</span>
                         </div>
