@@ -368,7 +368,43 @@ nav a
 	{
         animation: none;
     }
+.site-footer {
+    margin-top: 48px;
+    background-color: #f8f7f2;
+    border-top: 1px solid #deded4;
+}
 
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 5%;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.footer-name {
+    color: #1f2a22;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: -0.02em;
+}
+
+.footer-note {
+    margin: 0;
+    font-size: 13px;
+    color: #5b6359;
+}
     .story-food 
 	{
         transition: none;
